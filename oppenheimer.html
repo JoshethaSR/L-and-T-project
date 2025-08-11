@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oppenheimer - Movie Info</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f0f0f;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            text-align: center;
+            padding: 20px;
+            background-color: #1a1a1a;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            color: #f4d03f;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+            max-width: 1000px;
+            margin: auto;
+            gap: 20px;
+        }
+        .poster {
+            flex: 1 1 300px;
+        }
+        .poster img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 0 15px #f4d03f;
+        }
+        .details {
+            flex: 2 1 500px;
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .details h2 {
+            color: #f4d03f;
+        }
+        .details p {
+            line-height: 1.6;
+        }
+        .trailer-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 15px;
+            background-color: #f4d03f;
+            color: black;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            border: none;
+            transition: 0.3s;
+        }
+        .trailer-btn:hover {
+            background-color: #d4ac0d;
+        }
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            padding-top: 50px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+        }
+        .modal-content {
+            position: relative;
+            margin: auto;
+            padding: 0;
+            width: 80%;
+            max-width: 800px;
+        }
+        .close {
+            position: absolute;
+            top: -30px;
+            right: -30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            border-radius: 10px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #1a1a1a;
+            font-size: 0.9em;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Oppenheimer</h1>
+</header>
+
+<div class="container">
+    <div class="poster">
+        <img src="https://upload.wikimedia.org/wikipedia/en/9/9b/Oppenheimer_%282023_film%29.jpg" alt="Oppenheimer Movie Poster">
+    </div>
+    <div class="details">
+        <h2>About the Film</h2>
+        <p><strong>Director:</strong> Christopher Nolan</p>
+        <p><strong>Release Date:</strong> July 21, 2023</p>
+        <p><strong>Genre:</strong> Biography, Drama, History</p>
+        <p><strong>Starring:</strong> Cillian Murphy, Emily Blunt, Matt Damon, Robert Downey Jr., Florence Pugh</p>
+        
+        <h2>Plot Summary</h2>
+        <p>
+            Oppenheimer follows the life of theoretical physicist J. Robert Oppenheimer, 
+            the “father of the atomic bomb,” as he grapples with the moral consequences of 
+            his work during the Manhattan Project. The film is a gripping portrait of genius, 
+            ambition, and the weight of responsibility.
+        </p>
+
+        <button class="trailer-btn" id="openTrailer">🎬 Watch Trailer</button>
+    </div>
+</div>
+
+<!-- Modal -->
+<div id="trailerModal" class="modal">
+    <div class="modal-content">
+        <span class="close" id="closeModal">&times;</span>
+        <iframe id="trailerVideo" src="" allowfullscreen></iframe>
+    </div>
+</div>
+
+<footer>
+    © 2025 Mini Project - Movie Info Page
+</footer>
+
+<script>
+    const openBtn = document.getElementById("openTrailer");
+    const modal = document.getElementById("trailerModal");
+    const closeBtn = document.getElementById("closeModal");
+    const trailerVideo = document.getElementById("trailerVideo");
+
+    openBtn.onclick = function() {
+        modal.style.display = "block";
+        trailerVideo.src = "https://www.youtube.com/embed/bK6ldnjE3Y0?autoplay=1";
+    }
+
+    closeBtn.onclick = function() {
+        modal.style.display = "none";
+        trailerVideo.src = "";
+    }
+
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+            trailerVideo.src = "";
+        }
+    }
+</script>
+
+</body>
+</html>
